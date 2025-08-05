@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border: 2px solid #5c67f2;
+            border-radius: 15px;
+            animation: fadeIn 1s ease-in-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+        }
+
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: #2e3192;
+            margin-bottom: 25px;
+        }
+
+        label {
+            color: #333;
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            transition: all 0.3s ease;
+            border-radius: 8px !important;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2e3192;
+            box-shadow: 0 0 8px rgba(46, 49, 146, 0.3);
+        }
+
+        .btn {
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            background-color: #2e3192;
+            border-color: #2e3192;
+        }
+
+        .btn-primary:hover {
+            background-color: #1f236e;
+            border-color: #1f236e;
+        }
+
+        .btn-secondary:hover {
+            background-color: #666;
+            border-color: #666;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h3>Registration Form</h3>
+        <form id="registrationForm">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your Name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="age" class="form-label">Age</label>
+                <input type="number" class="form-control" id="age" name="age" placeholder="Enter your Age" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label d-block">Gender</label>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" id="male" name="gender" value="Male" required>
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" id="female" name="gender" value="Female">
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your Email"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="course" class="form-label">Select a Course</label>
+                <select class="form-select" id="course" name="course" required>
+                    <option value="">Choose...</option>
+                    <option value="fullstack">Full Stack</option>
+                    <option value="mern">MERN Stack</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="resume" class="form-label">Upload Resume</label>
+                <input class="form-control" type="file" id="resume" name="resume" required>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            alert("Thanks for registering!");
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
