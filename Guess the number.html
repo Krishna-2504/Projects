@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #9dadb5, #ff4e50);
+        }
+
+        .game-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            width: 80%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #ff4e50;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 78, 80, 0.3);
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            background-color: #ff4e50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #e8433c;
+        }
+
+        #result,
+        #scoreDisplay {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+        <h1>Guess the Number</h1>
+        <p>Enter a number between 1 to 10</p>
+        <input id="one" type="number" min="1" max="10" placeholder="Your Guess">
+        <br>
+        <button onclick="mov()">Check</button>
+        <p id="result"></p>
+        <p id="scoreDisplay">Score: 10</p>
+    </div>
+
+    <script>
+        const guessInput = document.getElementById("one");
+        const result = document.getElementById("result");
+        const scoreDisplay = document.getElementById("scoreDisplay");
+
+        let randomNumber = Math.floor(Math.random() * 10) + 1;
+        let totalScore = 10;
+
+        function mov() {
+            const enteredNum = Number(guessInput.value);
+
+            if (!enteredNum || enteredNum < 1 || enteredNum > 10) {
+                result.textContent = "Please enter a valid number between 1 and 10!";
+                result.style.color = "orange";
+                return;
+            }
+
+            if (enteredNum === randomNumber) {
+                result.textContent = "🎉 You guessed it right!";
+                result.style.color = "green";
+                scoreDisplay.textContent = "Final Score: " + totalScore;
+            } else {
+                totalScore--;
+                result.textContent = enteredNum > randomNumber ? "Too high!" : "Too low!";
+                result.style.color = "red";
+                scoreDisplay.textContent = "Score: " + totalScore;
+
+                if (totalScore === 0) {
+                    result.textContent = "💥 Game Over! The number was " + randomNumber;
+                    guessInput.disabled = true;
+                }
+            }
+
+            guessInput.value = "";
+            guessInput.focus();
+        }
+    </script>
+
+</body>
+
+</html>
