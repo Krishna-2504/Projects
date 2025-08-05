@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Adder</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #c2e9fb, #a1c4fd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    label {
+      display: block;
+      font-size: 18px;
+      color: #333;
+      margin: 10px 0 5px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      transition: all 0.3s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4facfe;
+      box-shadow: 0 0 6px rgba(79, 172, 254, 0.4);
+      outline: none;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 16px;
+      color: white;
+      background-color: #4facfe;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #428cd4;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #2e3192;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <label for="one">Number 1</label>
+    <input type="number" id="one" placeholder="Enter first number">
+
+    <label for="two">Number 2</label>
+    <input type="number" id="two" placeholder="Enter second number">
+
+    <button onclick="mov()">Add</button>
+
+    <p id="result">Your Result is:</p>
+  </div>
+
+  <script>
+    const t1 = document.getElementById("one");
+    const t2 = document.getElementById("two");
+    const r = document.getElementById("result");
+
+    function mov() {
+      const t1value = Number(t1.value);
+      const t2value = Number(t2.value);
+
+      if (isNaN(t1value) || isNaN(t2value)) {
+        r.textContent = "Please enter valid numbers!";
+        r.style.color = "red";
+      } else {
+        const total = t1value + t2value;
+        r.textContent = "Your Result is: " + total;
+        r.style.color = "#2e3192";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
